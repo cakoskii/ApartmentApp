@@ -1,0 +1,443 @@
+
+* {
+  box-sizing: border-box;
+}
+html, body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #111827;
+
+  /*  Arka plan fotoğraf + okunabilirlik için overlay */
+  background-image: linear-gradient(
+      rgba(243, 244, 246, 0.65),
+      rgba(243, 244, 246, 0.65)
+    ),
+    url("./assets/apartment-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+
+/* Link default mavi/alt-çizgi kaldır */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ========== LAYOUT ========== */
+.app {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+  padding-top: 20px;
+  padding-right: 28px; /* çizgiyi sağa kaydırma hissi */
+}
+
+/* Logo bölümü */
+.brand {
+  padding: 0 16px;
+}
+.brand__title {
+  font-size: 22px;
+  font-weight: 800;
+}
+.brand__role {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #6b7280;
+}
+.brand__role span {
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Menü */
+.menu {
+  margin-top: 26px; /* en üstten boşluk dahil */
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* linkler arası boşluk */
+  padding: 0 8px;
+}
+
+/* Menü item */
+.menu__item {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 18px; /* yazıları büyüt */
+  font-weight: 600;
+  color: #374151;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.menu__item:hover {
+  background: #f3f4f6;
+}
+
+/* Aktif menu */
+.menu__item--active {
+  background: #111827;
+  color: #ffffff;
+}
+
+/* Content area */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Topbar right */
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.userEmail {
+  font-size: 14px;
+  color: #374151;
+}
+
+/* Page content */
+.page {
+  padding: 24px;
+}
+
+/* Buttons */
+.btn {
+  border: 0;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.btn--dark {
+  background: #111827;
+  color: #fff;
+}
+.btn--dark:hover {
+  background: #0b1220;
+}
+
+:root {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+/* ========== STEP 2: GLASS EFFECT (Sidebar + Topbar) ========== */
+.sidebar,
+.topbar {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* Sidebar kenar çizgisi daha yumuşak */
+.sidebar {
+  border-right: 1px solid rgba(229, 231, 235, 0.9);
+}
+
+/* Topbar biraz daha “premium” dursun */
+.topbar {
+  border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+}
+/* ========== STEP 2.1: CONTENT CARDS ========== */
+
+/* Sayfa içeriği alanı */
+.page {
+  padding: 24px;
+}
+
+/* Page içindeki ana blokları kart gibi göster */
+.page > * {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 16px;
+
+  padding: 20px;
+  margin-bottom: 20px;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+/* ========== STEP 2.2: MENU INTERACTIONS ========== */
+
+/* Menü item temel hali */
+.menu__item {
+  position: relative;
+  transition: 
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+/* Hover efekti */
+.menu__item:hover {
+  transform: translateX(4px); /* hafif sağa kayma */
+}
+
+/* Aktif menü için sol vurgu çizgisi */
+.menu__item--active::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  border-radius: 4px;
+  background: #111827;
+}
+/* ========== STEP 4: FORM CONTROLS (input/select/button) ========== */
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+
+select,
+input,
+textarea {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(229, 231, 235, 0.95);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+  border-color: rgba(17, 24, 39, 0.35);
+  box-shadow: 0 0 0 4px rgba(17, 24, 39, 0.08);
+}
+
+button {
+  background: rgba(17, 24, 39, 0.92);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 650;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+button:hover {
+  background: rgba(17, 24, 39, 1);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Küçük "yenile" gibi butonlar için */
+button + button {
+  margin-left: 8px;
+}
+/* ========== STEP 4.1: STICKY SIDEBAR ========== */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Sidebar scroll bar daha temiz dursun (Chrome/Edge) */
+.sidebar::-webkit-scrollbar {
+  width: 10px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(17, 24, 39, 0.15);
+  border-radius: 999px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* ========== STEP 4.2: CARD TYPOGRAPHY + LIST CLEANUP ========== */
+
+/* Kart içindeki başlıklar daha güzel */
+.page h1,
+.page h2,
+.page h3 {
+  margin: 0 0 12px 0;
+  letter-spacing: -0.02em;
+}
+
+.page h1 { font-size: 28px; }
+.page h2 { font-size: 22px; }
+.page h3 { font-size: 18px; }
+
+/* Kart içindeki paragraflar biraz ferah */
+.page p {
+  margin: 8px 0;
+  color: #374151;
+}
+
+/* Varsayılan <hr> çizgileri daha yumuşak */
+.page hr {
+  border: 0;
+  height: 1px;
+  background: rgba(229, 231, 235, 0.9);
+  margin: 16px 0;
+}
+
+/* Liste görünümü (Users sayfasındaki maddeler gibi) */
+.page ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.page li {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+/* Kalın etiketler (Email:, Role:, User ID:) daha düzenli */
+.page li b {
+  color: #111827;
+}
+/* ========== AUTH ALERTS ========== */
+.alert {
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+
+.alert--error {
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.08);
+  color: #991b1b;
+}
+/* =========================
+   AUTH (LOGIN / REGISTER)
+========================= */
+
+.auth {
+  min-height: 100vh;
+
+  /* 🔥 FOTOĞRAF AYARI */
+  background-image: url("/src/assets/apartment-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 90%;   /* ⬅️ ÖNEMLİ: zoom'u azaltır */
+  background-color: #e5e7eb;  /* boş kalan yerler gri olur */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Kart */
+.auth > div {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* 🔥 BAŞLIK ORTALA + BÜYÜT */
+.auth h1 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+/* Alt açıklama */
+.auth p {
+  text-align: center;
+  font-size: 15px;
+  color: #4b5563;
+}
+
+/* Form */
+.auth form {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Label */
+.auth label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Input */
+.auth input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.auth input:focus {
+  outline: none;
+  border-color: #111827;
+}
+
+/* Button */
+.auth button[type="submit"] {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #111827;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth button[type="submit"]:hover {
+  background: #000;
+}
+
+/* Alt link */
+.auth a,
+.auth button[type="button"] {
+  cursor: pointer;
+}
